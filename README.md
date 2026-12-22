@@ -1,7 +1,10 @@
 # unknot-gnn
 
-**Can a Graph Neural Network tell if a knot is unknotted?**
-An exact braid-closure knot-theory engine (guaranteed-planar Reidemeister I/II/III + Artin moves, exact reduced-Burau Alexander polynomial, exact Kauffman-bracket Jones polynomial) paired with a **Reidemeister-invariant contrastive GNN (`R-GNN`)**, a shortcut audit, and hard-unknot search benchmarks.
+**Can a neural network tell if a tangled loop is really unknotted?**
+
+Mostly. On knot types it never saw in training it scores 0.999 ROC-AUC, and 0.968 on drawings with more crossings than it trained on. It still fails on one hard unknot, a loop with 9 crossings that can be untangled but gives no easy first move.
+
+The knots come from an exact engine, so every label is known to be right. A baseline that only sees simple counts, such as the number of crossings, shows how much of the score is a shortcut.
 
 ![CI](https://github.com/solomonriaz/unknot-gnn/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
